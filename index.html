@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Glossy Text Hover</title>
+    <style>
+      /* Basic styles for demonstration */
+      body {
+        background-color: #000000; /* Pure black background like the image */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        /* Choose a font that is bold and has some thickness */
+        font-family: "Arial Black", Gadget, sans-serif;
+      }
+
+      /* The 3D Shiny Heading Styles */
+      .shiny-heading-3d {
+        display: inline-block;
+        font-size: 6.5rem; /* Adjust size as needed */
+        font-weight: 900; /* Max weight */
+        cursor: pointer;
+        position: relative;
+        text-transform: uppercase;
+
+        /* --- Define Background Layers --- */
+        background-image:
+                /* Layer 1: Moving Shine (Top Layer - for hover) */
+                /* Subtle, slow, angled */ linear-gradient(
+            110deg,
+            transparent 30%,
+            rgba(255, 255, 255, 0.4) 50%,
+            /* Less opaque shine */ transparent 70%
+          ),
+          /* Layer 2: Static Metallic/Chrome Highlight (Middle Layer) */
+            /* Vertical gradient: dark edge -> silver -> white peak -> silver -> dark edge */
+            linear-gradient(
+              180deg,
+              /* Top to bottom */ rgba(50, 50, 50, 0.8) 0%,
+              /* Darker top edge tint */ rgba(180, 180, 180, 0.8) 40%,
+              /* Silver highlight start */ rgba(235, 235, 235, 1) 50%,
+              /* Brightest peak */ rgba(180, 180, 180, 0.8) 60%,
+              /* Silver highlight end */ rgba(30, 30, 30, 0.8) 100%
+                /* Darker bottom edge tint */
+            ),
+          /* Layer 3: Dark Glossy Base (Bottom Layer) */
+            /* Subtle dark gradient to give base depth */
+            radial-gradient(
+              circle at 50% 150%,
+              /* From bottom */ #444 0%,
+              #222 40%,
+              #111 100%
+            );
+
+        /* --- Control Background Sizes --- */
+        background-size: 300% 100%,
+          /* Moving Shine (Wide for movement) */ 100% 100%,
+          /* Static Highlight (Normal size) */ 100% 100%; /* Base Gradient (Normal size) */
+
+        /* --- Control Background Positions --- */
+        background-position:
+                /* X Y for Moving Shine, X Y for Static Highlight, X Y for Base */ -150%
+            0,
+          /* Start moving shine off-screen left */ 0 0,
+          /* Static highlight position */ 0 0; /* Base gradient position */
+
+        /* --- Prevent Background Tiling --- */
+        background-repeat: no-repeat;
+
+        /* --- Clip Backgrounds to Text --- */
+        -webkit-background-clip: text; /* For Safari/Chrome */
+        background-clip: text; /* Standard */
+
+        /* --- Make Text Color Transparent --- */
+        color: transparent;
+        -webkit-text-fill-color: transparent; /* Ensure transparency */
+
+        /* --- Define the *Slower* and Smoother Transition for Hover --- */
+        /* Target only the background-position property */
+        transition: background-position 2s cubic-bezier(0.2, 0.8, 0.2, 1); /* Slow, smooth ease-out biased curve */
+
+        /* Optional: A very subtle text shadow to lift it slightly off the black bg */
+        /* Be aware this can sometimes interfere visually with background-clip */
+        text-shadow: 0px 2px 5px rgba(100, 100, 100, 0.1);
+      }
+
+      /* --- Hover State --- */
+      .shiny-heading-3d:hover {
+        /* Move only the first background (the moving shine layer) */
+        background-position: 150% 0, /* End moving shine off-screen right */ 0 0,
+          /* Keep static highlight position unchanged */ 0 0; /* Keep base gradient position unchanged */
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="shiny-heading-3d">REVMAX AI</h1>
+  </body>
+</html>
